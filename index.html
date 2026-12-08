@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow Beauty Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fff8fb;
+    color: #49333e;
+}
+
+header {
+    background: #f7dce8;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #c05d88;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #674052;
+    margin: 0 10px;
+}
+
+.cart {
+    background: #c05d88;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.hero {
+    padding: 65px 8%;
+    background: linear-gradient(120deg,#f9dce9,#fff1f6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #bd5d88;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.btn {
+    background: #c05d88;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.hero img {
+    width: 300px;
+    max-width: 100%;
+    border-radius: 20px;
+}
+
+.section {
+    padding: 45px 7%;
+}
+
+.section h2 {
+    text-align: center;
+    color: #bd5d88;
+    margin-bottom: 25px;
+}
+
+.search {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    padding: 13px;
+    margin: 0 auto 25px;
+    border: 1px solid #edc5d7;
+    border-radius: 25px;
+    outline: none;
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.categories button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #f5dce8;
+    color: #9d5275;
+    cursor: pointer;
+}
+
+.categories button.active {
+    background: #c05d88;
+    color: white;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 3px 12px #e8cbd8;
+}
+
+.product img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.product h3 {
+    margin: 12px 0 8px;
+    font-size: 16px;
+}
+
+.price {
+    color: #c05d88;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.product button {
+    background: #c05d88;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.cart-section {
+    background: #fcebf2;
+    padding: 35px 7%;
+}
+
+.cart-section h2 {
+    color: #bd5d88;
+    margin-bottom: 15px;
+}
+
+.cart-item {
+    padding: 12px;
+    background: white;
+    margin: 10px 0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.cart-item button {
+    border: none;
+    color: #c05d88;
+    background: none;
+    cursor: pointer;
+}
+
+footer {
+    background: #c05d88;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+    nav {
+        text-align: center;
+    }
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+    .hero {
+        text-align: center;
+        justify-content: center;
+    }
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">♡ GLOW BEAUTY</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#produk">Produk</a>
+        <a href="#keranjang">Keranjang</a>
+    </nav>
+    <div class="cart" onclick="location.href='#keranjang'">
+        🛒 <span id="jumlah">0</span>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h1>Glow Your Beauty!</h1>
+        <p>
+            Temukan produk kecantikan favoritmu.
+            Rawat diri dan tampil percaya diri
+            bersama Glow Beauty Store.
+        </p>
+        <button class="btn" onclick="location.href='#produk'">
+            Belanja Sekarang
+        </button>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600"
+         alt="Produk kosmetik">
+</section>
+
+<section class="section" id="produk">
+    <h2>Our Products ♡</h2>
+
+    <input class="search" type="text"
+    id="search" placeholder="Cari produk kosmetik..."
+    oninput="tampilkanProduk()">
+
+    <div class="categories">
+        <button class="active" onclick="filterKategori('Semua',this)">Semua</button>
+        <button onclick="filterKategori('Skincare',this)">Skincare</button>
+        <button onclick="filterKategori('Makeup',this)">Makeup</button>
+        <button onclick="filterKategori('Bodycare',this)">Bodycare</button>
+    </div>
+
+    <div class="products" id="daftarProduk"></div>
+</section>
+
+<section class="cart-section" id="keranjang">
+    <h2>🛒 Keranjang Belanja</h2>
+    <div id="isiKeranjang">Belum ada produk.</div>
+    <h3 id="total">Total: Rp0</h3>
+    <br>
+    <button class="btn" onclick="checkout()">
+        Checkout WhatsApp
+    </button>
+</section>
+
+<footer>
+    <h3>♡ GLOW BEAUTY STORE ♡</h3>
+    <p>Beauty is about being yourself.</p>
+    <p>© 2026 Glow Beauty Store</p>
+</footer>
+
+<script>
+const produk = [
+ {
+  nama:"Serum Wajah",
+  kategori:"Skincare",
+  harga:55000,
+  gambar:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=500"
+ },
+ {
+  nama:"Moisturizer",
+  kategori:"Skincare",
+  harga:65000,
+  gambar:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500"
+ },
+ {
+  nama:"Lip Cream",
+  kategori:"Makeup",
+  harga:35000,
+  gambar:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500"
+ },
+ {
+  nama:"Bedak Compact",
+  kategori:"Makeup",
+  harga:45000,
+  gambar:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500"
+ },
+ {
+  nama:"Body Lotion",
+  kategori:"Bodycare",
+  harga:40000,
+  gambar:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500"
+ },
+ {
+  nama:"Facial Wash",
+  kategori:"Skincare",
+  harga:30000,
+  gambar:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=500"
+ }
+];
+
+let keranjang = [];
+let kategoriAktif = "Semua";
+
+function rupiah(angka) {
+ return "Rp" + angka.toLocaleString("id-ID");
+}
+
+function tampilkanProduk() {
+ const daftar = document.getElementById("daftarProduk");
+ const keyword = document.getElementById("search").value.toLowerCase();
+
+ const hasil = produk.filter(p =>
+  (kategoriAktif === "Semua" || p.kategori === kategoriAktif) &&
+  p.nama.toLowerCase().includes(keyword)
+ );
+
+ daftar.innerHTML = hasil.map(p => {
+  const index = produk.indexOf(p);
+  return `
+   <div class="product">
+    <img src="${p.gambar}" alt="${p.nama}">
+    <h3>${p.nama}</h3>
+    <p>${p.kategori}</p>
+    <div class="price">${rupiah(p.harga)}</div>
+    <button onclick="tambahKeranjang(${index})">
+      + Keranjang
+    </button>
+   </div>
+  `;
+ }).join("");
+
+ if(hasil.length === 0) {
+  daftar.innerHTML = "<p>Produk tidak ditemukan.</p>";
+ }
+}
+
+function filterKategori(kategori,tombol) {
+ kategoriAktif = kategori;
+
+ document.querySelectorAll(".categories button")
+ .forEach(b => b.classList.remove("active"));
+
+ tombol.classList.add("active");
+ tampilkanProduk();
+}
+
+function tambahKeranjang(index) {
+ const item = keranjang.find(p => p.index === index);
+
+ if(item) {
+  item.jumlah++;
+ } else {
+  keranjang.push({
+   index:index,
+   jumlah:1
+  });
+ }
+
+ tampilkanKeranjang();
+}
+
+function hapusKeranjang(index) {
+ keranjang.splice(index,1);
+ tampilkanKeranjang();
+}
+
+function tampilkanKeranjang() {
+ const isi = document.getElementById("isiKeranjang");
+ const jumlah = keranjang.reduce((a,b)=>a+b.jumlah,0);
+
+ document.getElementById("jumlah").textContent = jumlah;
+
+ if(keranjang.length === 0) {
+  isi.innerHTML = "Belum ada produk.";
+ } else {
+  isi.innerHTML = keranjang.map((item,i) => {
+   const p = produk[item.index];
+
+   return `
+    <div class="cart-item">
+     <span>${p.nama} x ${item.jumlah}</span>
+     <span>
+      ${rupiah(p.harga*item.jumlah)}
+      <button onclick="hapusKeranjang(${i})">✕</button>
+     </span>
+    </div>
+   `;
+  }).join("");
+ }
+
+ const total = keranjang.reduce((a,b) =>
+  a + produk[b.index].harga*b.jumlah,0
+ );
+
+ document.getElementById("total").textContent =
+ "Total: " + rupiah(total);
+}
+
+function checkout() {
+ if(keranjang.length === 0) {
+  alert("Keranjang masih kosong!");
+  return;
+ }
+
+ let pesan = "Halo Glow Beauty Store, saya ingin memesan:%0A";
+ let total = 0;
+
+ keranjang.forEach(item => {
+  const p = produk[item.index];
+  pesan += `%0A${p.nama} x ${item.jumlah} = ${rupiah(p.harga*item.jumlah)}`;
+  total += p.harga*item.jumlah;
+ });
+
+ pesan += `%0A%0ATotal: ${rupiah(total)}`;
+
+ // Ganti nomor berikut dengan nomor WhatsApp toko
+ const nomor = "6281234567890";
+
+ window.open(
+  "https://wa.me/" + nomor + "?text=" + pesan,
+  "_blank"
+ );
+}
+
+tampilkanProduk();
+tampilkanKeranjang();
+</script>
+
+</body>
+</html>
